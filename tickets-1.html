@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Экзаменационные билеты · Лекции 1–6</title><style>
+
+
+:root {
+  color-scheme: light;
+  --paper: #fffdf8;
+  --ink: #1f2c2a;
+  --quiet: #52625a;
+  --accent: #10695d;
+  --line: #d4dbce;
+  --soft: #edf3eb;
+  --sans: 'PT Sans', 'Source Sans 3', system-ui, sans-serif;
+  --serif: 'PT Serif', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); scroll-padding-top: 24px; }
+body { margin: 0; font: 19px/1.64 var(--serif); }
+::selection { background: #c9e7d7; color: #133b32; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .19em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; left: 1em; top: -6em; padding: .5em; background: white; z-index: 2; }
+.skip:focus { top: .5em; }
+.mast { max-width: 1220px; margin: 0 auto; padding: 22px 46px 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); font: 600 16px/1.3 var(--sans); }
+.mast span { color: #244b41; }
+.mast a { white-space: nowrap; font-size: 15px; text-decoration: none; }
+.layout { max-width: 1220px; margin: 0 auto; padding: 0 46px; display: grid; grid-template-columns: 200px minmax(0,756px); column-gap: clamp(32px,6vw,88px); align-items: start; }
+.rail { position: sticky; top: 32px; margin-top: 59px; font: 16px/1.35 var(--sans); }
+.nav-title, .kicker, .journal dt { font-family: var(--sans); font-weight: 700; }
+.nav-title { font-size: 16px; margin: 0 0 17px; color: #354f41; }
+.rail nav { border-left: 1px solid #bdcabc; padding: 0 0 0 18px; }
+.rail a { display: block; color: var(--quiet); text-decoration: none; padding: 5px 0; }
+.rail a:hover, .rail a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+main { width: 100%; min-width: 0; padding-bottom: 64px; }
+.intro { padding: 52px 0 34px; border-bottom: 2px solid #506e60; }
+.kicker { color: var(--accent); font-size: 15px; line-height: 1.4; letter-spacing: .06em; margin: 0 0 13px; }
+.kicker span { padding: 0 5px; color: #8c9b85; }
+h1,h2,h3 { font-family: var(--serif); line-height: 1.18; text-wrap: pretty; }
+h1 { margin: 0 0 19px; font-size: clamp(2.55rem,4.2vw,3.85rem); font-weight: 700; letter-spacing: -.042em; }
+.standfirst { font-size: clamp(1.23rem,1.8vw,1.46rem); line-height: 1.48; color: #3c4e45; margin: 0; }
+main section { padding: 36px 0 32px; border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(1.83rem,2.7vw,2.48rem); margin: 0 0 19px; letter-spacing: -.03em; }
+h3 { font-size: 1.26em; margin: 30px 0 10px; letter-spacing: -.012em; }
+p { margin: 0 0 14px; }
+p:last-child, dl:last-child { margin-bottom: 0; }
+strong { font-weight: 700; }
+math { font-family: 'STIX Two Math', 'Cambria Math', math; font-size: 1.07em; }
+.eq { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 16px 0 17px; padding: 10px 20px 11px; font-size: 1.18em; background: #f3f4eb; border-left: 2px solid #b7c7b3; overflow-x: auto; }
+.eq > .katex { display: block; max-width: none; }
+.eq math { display: block; }
+.compact { background: transparent; padding: 3px 0; margin: 11px 0; border: 0; }
+.definition, .theorem { background: var(--soft); border-left: 3px solid var(--accent); padding: 18px 22px; margin: 20px 0; border-radius: 0 3px 3px 0; }
+.definition h3,.theorem h3 { color: #1c5045; margin: 0 0 9px; font-size: 1.18em; }
+.definition .eq, .theorem .eq { background: transparent; border: 0; margin: 9px 0 12px; padding: 3px 0; }
+.proof { padding: 0 0 0 19px; margin: 16px 0 20px; border-left: 2px solid #bbc8b8; }
+.proof p { margin-bottom: 8px; }
+.proof p:last-child { margin-bottom: 0; }
+details { margin: 19px 0; border-block: 1px solid var(--line); }
+summary { color: var(--accent); padding: 12px 2px; cursor: pointer; font: 700 1.01em/1.4 var(--sans); }
+details > div { padding: 1px 7px 16px; }
+figcaption { color: var(--quiet); font: .93em/1.48 var(--sans); }
+.journal { display: grid; grid-template-columns: minmax(120px,.55fr) minmax(0,1.45fr); margin: 21px 0 30px; }
+.journal dt,.journal dd { padding: 13px 0 14px; border-top: 1px solid var(--line); }
+.journal dt { color: #1d5449; font-size: .93em; padding-right: 24px; }
+.journal dd { margin: 0; font-size: .96em; }
+.sources { list-style: none; padding: 0; margin: 0 0 25px; }
+.sources li { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sources a { font: 700 .98em/1.4 var(--sans); }
+.sources span { display: block; margin-top: 4px; color: var(--quiet); font: .88em/1.46 var(--sans); }
+.sources span a { font: inherit; }
+.return { font: 700 .92em var(--sans); }
+@media (max-width: 940px) {
+  .mast { padding-inline: 24px; }
+  .layout { display: flex; flex-direction: column; max-width: 795px; padding-inline: 25px; }
+  .rail { position: static; order: 0; margin: 15px 0 0; width: 100%; }
+  .rail nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 16px; border: 0; padding: 0; }
+  .nav-title { display: none; }
+  .rail a { padding: 1px 0; font-size: 14px; }
+  .intro { padding-top: 28px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; line-height: 1.58; }
+  .mast { font-size: 14px; padding: 13px 17px; }
+  .mast a { font-size: 13px; }
+  .layout { padding-inline: 17px; }
+  .rail { margin-top: 11px; }
+  .rail nav { gap: 3px 11px; }
+  .rail a { font-size: 13px; }
+  h1 { font-size: clamp(1.91rem,7.8vw,2.75rem); line-height: 1.15; }
+  h2 { font-size: 1.69rem; }
+  .standfirst { font-size: 1.16rem; }
+  .kicker { font-size: 13px; }
+  .intro { padding: 26px 0; }
+  main section { padding: 26px 0; }
+  .eq { padding-inline: 10px; font-size: 1.02em; }
+  .proof { padding-left: 12px; }
+  .definition,.theorem { padding: 14px 13px; }
+  .journal { display: block; }
+  .journal dt { padding: 12px 0 2px; }
+  .journal dd { border: 0; padding: 0 0 12px; }
+}
+@page { size: A4; margin: 17mm 19mm; }
+@media print {
+  html,body { background: white; color: #121b18; }
+  body { font-size: 10.7pt; line-height: 1.42; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .mast { padding: 0 0 6pt; font-size: 9pt; }
+  .mast a,.rail,.return,.skip { display: none; }
+  main,.intro { padding: 0; }
+  .intro { padding: 13pt 0 11pt; }
+  .kicker { margin-bottom: 5pt; font-size: 9pt; }
+  h1 { font-size: 25pt; margin-bottom: 7pt; }
+  .standfirst { font-size: 12pt; }
+  main section { padding: 15pt 0 8pt; }
+  h2 { font-size: 17pt; margin-bottom: 7pt; }
+  h3 { font-size: 13pt; margin: 12pt 0 5pt; }
+  p { margin-bottom: 7pt; orphans: 3; widows: 3; }
+  h1,h2,h3,summary,.kicker { break-after: avoid-page; }
+  .eq,figcaption,.theorem,.sources li { break-inside: avoid; }
+  .definition,.theorem { margin: 8pt 0; padding: 7pt 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .eq { background: transparent; padding-block: 3pt; margin-block: 6pt; font-size: 1.08em; }
+  .proof { margin-block: 7pt; }
+  .journal { display: block; }
+  .journal dt { break-after: avoid; padding: 6pt 0 1pt; }
+  .journal dd { padding: 0 0 6pt; border: 0; }
+  details { margin-block: 6pt; }
+  details > div { padding-bottom: 6pt; }
+  details::details-content { display: block; content-visibility: visible; }
+  .sources { margin-bottom: 0; }
+  .sources li { padding: 5pt 0; }
+  .sources a { color: var(--ink); }
+}
+
+@media print {
+  .definition { break-inside: avoid; }
+  p:has(+ .eq) { break-after: avoid; }
+  #progress { break-before: page; }
+}
+@media print { #progress {break-before:auto;} #progress .journal{margin:6pt 0;} #progress .sources li{padding:3pt 0;} }
+@media (max-width:420px){.eq{padding-inline:6px;}}
+
+
+
+.stamp{font:600 .81em/1.5 var(--sans);white-space:normal;}
+.mast{align-items:center}.mast .actions{display:flex;flex-wrap:wrap;gap:.45em 1.25em;justify-content:flex-end}
+.mast .actions a{text-decoration:underline;text-underline-offset:.2em}
+.intro{padding:36px 0 24px}.intro h1{font-size:clamp(2rem,4.35vw,3.55rem)}
+.intro .standfirst{font-size:1.12em}.tickets{font:600 .91em/1.53 var(--sans);margin:.95em 0 0}.tickets a{display:inline-block;margin:.14em .85em .14em 0}
+main section{padding:1.65em 0 1.45em}article>h3,main section>h2{font-size:clamp(1.6rem,2.4vw,2.16rem);margin:0 0 .45em;line-height:1.17;letter-spacing:-.02em;color:var(--ink)}h4{font:700 1.22em/1.28 var(--serif);margin:1.28em 0 .5em}
+.exam-question{font:1em/1.46 var(--sans);color:#365349;padding:0 0 .82em;border-bottom:1px solid var(--line);margin:0 0 1em;text-wrap:pretty}
+.definition,.theorem{background:var(--soft);border-left:3px solid var(--accent);padding:.8em 1em;margin:1em 0}
+.definition p:first-child>b:first-child,.theorem p:first-child>b:first-child{color:#155a4d;font-weight:700}
+.proof{padding-inline-start:1em;margin:.9em 0 1em}.proof p{margin-bottom:.65em}
+.src{display:inline-flex;vertical-align:-.16em;padding:.1em;color:var(--accent);border-radius:3px;margin:0 .06em;text-decoration:none}
+.src:hover,.src:focus-visible{background:#dcece3}.src svg{width:1em;height:1em}.refs{list-style:none;padding-inline-start:0;margin:1em 0}.refs li{padding:.52em 0;border-top:1px solid var(--line);font-size:.93em}.refs .src{margin-right:.48em}
+.note,.scheme figcaption{font:.92em/1.4 var(--sans);color:var(--quiet)}.scheme{margin:1.15em 0;break-inside:avoid}.scheme figcaption{font-weight:700;margin-bottom:.6em;color:#225249}
+.flow,.compare{border-collapse:collapse;table-layout:fixed;width:100%;margin:.5em 0 .83em;text-align:center;font:.91em/1.4 var(--sans)}
+.flow td,.flow th,.compare td,.compare th{padding:.53em .25em;border-bottom:1px solid #c5d3c7;line-height:1.28;overflow-wrap:anywhere}
+.flow thead,.compare thead{background:#eef1e8}.flow td.mark{background:#dbece3;outline:1.5px solid #42816f;outline-offset:-2px}
+.flow th:first-child{width:13%}.flow th:nth-child(4){width:20%}.compare td:first-child{font-weight:600}
+.timeline{display:grid;grid-template-columns:1fr 1.85fr;align-items:center;gap:2.2em;text-align:center;font:.92em/1.3 var(--sans)}
+.timeline .initial,.fork>div{background:var(--soft);border:1px solid #b2c9bb;padding:.6em .2em;border-radius:4px;position:relative}
+.fork{display:grid;gap:.5em;position:relative}.fork>div::before{content:'→';position:absolute;left:-1.55em;top:calc(50% - .7em);color:var(--accent)}
+.timeline math{margin-block:.18em}.problem{margin-top:1.1em}
+summary{font-size:.93em;line-height:1.38}details+details{margin-top:-1px}details[open]>summary{margin-bottom:.4em}
+details>.inside{padding:.1em 0 .85em}details .lesson-formula{margin:.5em 0}.note{margin:.55em 0}.rail{margin-top:2.4em}
+[hidden]{display:none!important}.ticket-list{list-style:none;padding:0;margin:0}.ticket-list li{padding:.82em 0;border-top:1px solid var(--line);break-inside:avoid}.ticket-list li>strong{font:700 1.12em/1.28 var(--serif);color:#164d43}.ticket-list li p{margin:.38em 0;font-size:.96em}.ticket-list li a{font:600 .88em/1.3 var(--sans)}
+.ticket-list li:target{background:#e8f2e9;box-shadow:0 0 0 6px #e8f2e9}
+@media(max-width:940px){.rail{margin-top:1em}}
+@media(max-width:630px){.flow{font-size:.82em}.flow th:first-child{width:14%}.compare{font-size:.84em}.mast{gap:10px}.mast .actions{flex-direction:column;gap:.25em;text-align:right}.intro{padding:24px 0 17px}.definition,.theorem{padding:.75em .68em}.proof{padding-inline-start:.6em}.timeline{gap:1.8em}.tickets{font-size:.88em}.symbols{gap:0 .6em}.symbols dd{min-width:0}.eq{padding-inline:6px}.flow thead th{hyphens:auto}.flow td math{font-size:.98em}}
+@media(max-width:510px){.flow .others{display:none}.flow th:first-child{width:15%}.flow th:nth-child(4){width:auto}.flow th{font-size:.96em}.compare td,.compare th{padding-inline:.1em}table.compare math{font-size:1.02em}.compare th:nth-child(2){width:38%}.proof .eq{font-size:.98em}}
+@media print{.tickets,.actions,.src,.return{display:none!important}.intro{padding:8pt 0}.intro h1{font-size:24pt}main section{padding:.75em 0}.definition,.theorem{margin:.65em 0;padding:.6em .8em;break-inside:avoid}.proof{padding-inline-start:.7em}article>h3,main section>h2{font-size:16pt}.exam-question{font-size:10pt;break-after:avoid}.proof p,.definition p,.theorem p{margin-bottom:5pt}h4{font-size:12pt;break-after:avoid}details>.inside{padding:0 0 5pt}.flow,.compare,.timeline{break-inside:avoid;print-color-adjust:exact}.refs li{padding:3pt 0}.stamp{display:none}#progress{break-before:auto}.tickets{margin:0}.ticket-list li{padding:6pt 0}}
+@media screen and (max-width:375px){
+ #two-sector-cycle .formula-fallback .cycles-steps{padding-left:1.04em}
+ #two-sector-cycle .formula-fallback math{font-size:.96em}
+}
+
+.ticket-list{list-style:decimal inside}.ticket-list li::marker{font:700 1.12em/1.28 var(--serif);color:#164d43}
+</style></head><body><a class="skip" href="#start">К билетам</a><header class="mast"><span>Математические модели в экономике</span><div class="actions"><a href="index.html">Карта курса</a><a href="lecture-01.html">Лекция 1</a><a href="lecture-02.html">Лекция 2</a><a href="lecture-03.html">Лекция 3</a><a href="lecture-04.html">Лекция 4</a><a href="lecture-05.html">Лекция 5</a><a href="lecture-06.html">Лекция 6</a><a href="tickets-2.html">Билеты 7–11 →</a></div></header><div class="layout"><aside class="rail"><nav aria-label="Содержание"><div class="nav-title">Первый блок</div><a href="#lesson-1">Билет 1</a><a href="#lesson-2">Билет 2</a><a href="#lesson-3">Билет 3</a><a href="#lesson-4">Билет 4</a><a href="#lesson-5">Билет 5</a><a href="#lesson-6">Билет 6</a></nav></aside><main id="start"><header class="intro"><p class="kicker">Теория неотрицательных матриц · Лекции 1–6</p><h1>Экзаменационные билеты</h1><p>Учебные вопросы по первому блоку курса А. А. Шананина. В каждом билете собраны вопросы одного занятия. К вопросам 1–19 есть <a href="answers.html">примеры устных ответов</a> и подробные разборы в лекциях.</p></header><section id="lesson-1"><h2>Билет 1. Межотраслевой баланс и продуктивность</h2><ol class="ticket-list" start="1"><li id="q01"><strong>Таблица межотраслевых поставок</strong><p>Что такое чистая отрасль? Запишите баланс продукта <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> по таблице поставок <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z_{ij}(t)</annotation></semantics></math></span>. Как по наблюдаемым данным вычислить расход продукта <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> на единицу выпуска отрасли <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>? Сформулируйте гипотезу Леонтьева и определите матрицу прямых затрат <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A=(a_{ij})</annotation></semantics></math></span>.</p><a href="answers.html#q01">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-01.html#q01">Разбор в лекции 1 →</a></li><li id="q02"><strong>Статическая модель Леонтьева</strong><p>Выведите уравнение для валового выпуска <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> при заданном конечном спросе <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. Дайте определение продуктивности матрицы <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\ge0</annotation></semantics></math></span>. Почему одной обратимости <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">E-A</annotation></semantics></math></span> недостаточно для существования неотрицательного плана?</p><a href="answers.html#q02">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-01.html#q02">Разбор в лекции 1 →</a></li><li id="q03"><strong>Производственный цикл и сбалансированный рост</strong><p>Запишите межпериодный баланс при длительности производственного цикла в один период. Определите сбалансированный рост и сведите вопрос о допустимости множителя <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math></span> при строго положительном конечном выпуске к условию на матрицу <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>E</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">s^{-1}E-A</annotation></semantics></math></span>.</p><a href="answers.html#q03">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-01.html#q03">Разбор в лекции 1 →</a></li><li id="q04"><strong>Критерии продуктивности и необходимость условий Хокинса–Саймона</strong><p>Для матрицы <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span> с неположительными внедиагональными элементами сформулируйте четыре критерия продуктивности. Докажите, что из существования <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math></span> с <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Dx&gt;0</annotation></semantics></math></span> следует положительность всех ведущих главных миноров.</p><a href="answers.html#q04">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-01.html#q04">Разбор в лекции 1 →</a></li></ol></section><section id="lesson-2"><h2>Билет 2. Критерии продуктивности и резольвента</h2><ol class="ticket-list" start="5"><li id="q05"><strong>От ведущих миноров к плану для любого спроса</strong><p>Пусть <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_{ij}\le0</annotation></semantics></math></span> при <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo mathvariant="normal">≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math></span> и все ведущие главные миноры <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span> положительны. Докажите, что для любого <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w\ge0</annotation></semantics></math></span> система <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>x</mi><mo>=</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">Dx=w</annotation></semantics></math></span> имеет решение <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math></span>. Как отсюда получить продуктивность <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>?</p><a href="answers.html#q05">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-02.html#q05">Разбор в лекции 2 →</a></li><li id="q06"><strong>Перенумерация отраслей и главные миноры</strong><p>Как при одновременной перестановке строк и столбцов сохранить разрешимость <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>x</mi><mo>=</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">Dx=w</annotation></semantics></math></span> в неотрицательных векторах для любого <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w\ge0</annotation></semantics></math></span>? С помощью перестановки докажите эквивалентность условий на ведущие и на все главные миноры при <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_{ij}\le0</annotation></semantics></math></span> для <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo mathvariant="normal">≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math></span>.</p><a href="answers.html#q06">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-02.html#q06">Разбор в лекции 2 →</a></li><li id="q07"><strong>Прямые и косвенные затраты двух отраслей</strong><p>Получите критерии продуктивности для одной и двух отраслей. В двухотраслевой модели исключите <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math></span> и объясните, как косвенный расход первого продукта связан со знаком <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>E</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\det(E-A)</annotation></semantics></math></span>.</p><a href="answers.html#q07">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-02.html#q07">Разбор в лекции 2 →</a></li><li id="q08"><strong>Цены, добавленная стоимость и обратная матрица</strong><p>Выведите формулу добавленной стоимости на единицу выпуска. Докажите эквивалентность продуктивности <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\ge0</annotation></semantics></math></span>, прибыльности технологии и существования поэлементно неотрицательной <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>E</mi><mo>−</mo><mi>A</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(E-A)^{-1}</annotation></semantics></math></span>. Объясните роль транспонирования и единичных векторов спроса.</p><a href="answers.html#q08">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-02.html#q08">Разбор в лекции 2 →</a></li><li id="q09"><strong>Резольвента и полные затраты</strong><p>Для квадратной матрицы <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\ge0</annotation></semantics></math></span> сформулируйте и докажите в обе стороны критерий неотрицательной обратимости <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>E</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\rho E-A</annotation></semantics></math></span> через сходимость ряда Неймана. При <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=1</annotation></semantics></math></span> объясните экономический смысл слагаемых <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>k</mi></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">A^kw</annotation></semantics></math></span>.</p><a href="answers.html#q09">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-02.html#q09">Разбор в лекции 2 →</a></li></ol></section><section id="lesson-3"><h2>Билет 3. Спектр неотрицательной матрицы</h2><ol class="ticket-list" start="10"><li id="q10"><strong>Спектральная граница продуктивности</strong><p>Для <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\ge0</annotation></semantics></math></span> исследуйте множество значений <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span>, при которых <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>E</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\rho E-A</annotation></semantics></math></span> имеет неотрицательную обратную. Докажите существование неотрицательного собственного вектора на границе и оцените модули остальных собственных значений.</p><a href="answers.html#q10">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-03.html#q10">Разбор в лекции 3 →</a></li><li id="q11"><strong>Число Фробениуса–Перрона и допустимый рост</strong><p>Выведите условие на множитель сбалансированного роста через число Фробениуса–Перрона. Разберите случай нулевого спектрального радиуса и его связь с нильпотентностью матрицы.</p><a href="answers.html#q11">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-03.html#q11">Разбор в лекции 3 →</a></li><li id="q12"><strong>Сравнение неотрицательных матриц</strong><p>Как меняется число Фробениуса–Перрона при транспонировании, умножении на неотрицательный скаляр и возведении матрицы в степень? Обоснуйте сравнение с главной подматрицей и объясните, что оно даёт при неполной информации об отраслях.</p><a href="answers.html#q12">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-03.html#q12">Разбор в лекции 3 →</a></li></ol></section><section id="lesson-4"><h2>Билет 4. Неразложимость и устойчивость</h2><ol class="ticket-list" start="13"><li id="q13"><strong>Неразложимость и связи отраслей</strong><p>Дайте определение разложимой неотрицательной матрицы через перестановку индексов. Свяжите блочную форму с нулевыми компонентами неотрицательного вектора и с достижимостью отраслей по цепочкам поставок.</p><a href="answers.html#q13">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-04.html#q13">Разбор в лекции 4 →</a></li><li id="q14"><strong>Неразложимость и поведение степеней</strong><p>Докажите строгую положительность неотрицательного собственного вектора Перрона неразложимой матрицы. Сформулируйте свойство простоты соответствующего собственного числа. На примере циклической перестановки объясните, почему неразложимости недостаточно для сходимости нормированных степеней.</p><a href="answers.html#q14">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-04.html#q14">Разбор в лекции 4 →</a></li></ol></section><section id="lesson-5"><h2>Билет 5. Предельные степени матрицы</h2><ol class="ticket-list" start="15"><li id="q15"><strong>Устойчивость и примитивность</strong><p>Дайте определения устойчивости и примитивности неотрицательной матрицы. Обоснуйте сходимость нормированных степеней для положительной матрицы и перенесите результат на случай положительной степени. Как примитивность связана с длинами циклов?</p><a href="answers.html#q15">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-05.html#q15">Разбор в лекции 5 →</a></li><li id="q16"><strong>Предельные вероятности в цепи Маркова</strong><p>Запишите эволюцию вектора вероятностей конечной однородной цепи для матрицы переходов, стохастической по столбцам. Как из устойчивости матрицы следует существование предельного распределения, общего для всех начальных состояний?</p><a href="answers.html#q16">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-05.html#q16">Разбор в лекции 5 →</a></li></ol></section><section id="lesson-6"><h2>Билет 6. Балансы знаний и валютный арбитраж</h2><ol class="ticket-list" start="17"><li id="q17"><strong>Идемпотентный баланс знаний</strong><p>Определите операции над матрицами, когда сложение чисел заменено максимумом, а умножение сохранено. Запишите баланс знаний Канторовича–Макарова и сформулируйте условие продуктивности в этой модели.</p><a href="answers.html#q17">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-06.html#q17">Разбор в лекции 6 →</a></li><li id="q18"><strong>Валютный арбитраж и критерий Африата–Вэриана</strong><p>Какая цепочка обменов даёт арбитраж? Запишите систему неравенств для оценок валют и докажите её совместность при отсутствии прибыльных циклов. Докажите и обратное утверждение.</p><a href="answers.html#q18">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-06.html#q18">Разбор в лекции 6 →</a></li><li id="q19"><strong>Поиск лучших цепочек обмена</strong><p>Объясните смысл матричных степеней в операциях максимума и умножения. Выведите шаг алгоритма Флойда–Уоршелла при добавлении очередной допустимой промежуточной валюты.</p><a href="answers.html#q19">Пример ответа</a> <span aria-hidden="true">·</span> <a href="lecture-06.html#q19">Разбор в лекции 6 →</a></li></ol></section></main></div><script>const sections = [...document.querySelectorAll('main section[id], main h4[id]')];
+const links = [...document.querySelectorAll('.rail a')];
+function markSection() {
+  const position = Math.min(160, innerHeight / 4);
+  const current = sections.filter(section => section.getBoundingClientRect().top <= position).at(-1);
+  for (const link of links) {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', markSection, { passive: true });
+addEventListener('resize', markSection);
+markSection();
+let closedDetails = [];
+addEventListener('beforeprint', () => {
+  closedDetails = [...document.querySelectorAll('details:not([open])')];
+  closedDetails.forEach(detail => { detail.open = true; });
+});
+addEventListener('afterprint', () => {
+  closedDetails.forEach(detail => { detail.open = false; });
+  closedDetails = [];
+});
+
+
+
+</script></body></html>
